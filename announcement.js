@@ -22,7 +22,7 @@ window.ALLAWAH_BANNER = {
   // The words on the banner
   label:  "Christmas at Allawah",
   title:  "Christmas Service",
-  when:   "Sunday 20 December · 10:30am",
+  when:   "Sunday 20 December · 5:00pm",
   where:  "St George Christian School, 67 Woids Avenue, Allawah",
   text:   "Celebrate the birth of Jesus with the whole church family. Bring a friend — everyone's welcome.",
 

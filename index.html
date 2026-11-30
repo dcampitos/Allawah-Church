@@ -15,8 +15,8 @@ body{margin:0;background:#000000}*{box-sizing:border-box}a{color:#FFFFFF}a:hover
 .hero{background:radial-gradient(50% 60% at 50% 35%,rgba(255,255,255,.18),transparent 70%),radial-gradient(40% 40% at 20% 80%,rgba(255,255,255,.07),transparent 70%),linear-gradient(180deg,#1A1A1A,#000000)}
 .g1{background:radial-gradient(60% 55% at 60% 30%,#9A9A9A,transparent 70%),linear-gradient(170deg,#4A4A4A,#0E0E0E)}.g2{background:radial-gradient(60% 55% at 35% 30%,#B8B8B8,transparent 70%),linear-gradient(170deg,#5C5C5C,#111111)}.g3{background:radial-gradient(60% 55% at 50% 25%,#8A8A8A,transparent 70%),linear-gradient(170deg,#3A3A3A,#080808)}.g4{background:radial-gradient(60% 55% at 45% 35%,#A8A8A8,transparent 70%),linear-gradient(170deg,#525252,#0B0B0B)}
 .p-hero{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.38) 45%,rgba(0,0,0,.5)),url(images/hero-mobile.jpg) 50% 100%/cover no-repeat,#10081E;filter:grayscale(1)}@media (min-width:761px){.p-hero{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.38) 45%,rgba(0,0,0,.5)),url(images/hero.jpg) 50% calc(560px - 74vw)/100% auto no-repeat,#0B0614}}
-.p-youth{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/youth.jpg) center/cover no-repeat}.p-care{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/care.jpg) center/cover no-repeat}.p-sunday{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/sunday-service.jpg) center/cover no-repeat}
-.p-kids{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/kids.jpg) center/cover no-repeat}.p-study{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/bible-study.jpg) center/cover no-repeat}.p-nights{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/allawah-nights.jpg) center/cover no-repeat}.p-bbq{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/church-lunch.jpg) center/cover no-repeat}.p-roy{background:url(images/pastor-roy.jpg) center/contain no-repeat,#000000;filter:grayscale(1)}.p-china{background:#000000 url(images/pastor-china.jpg) center/contain no-repeat;filter:grayscale(1)}.p-italo{background:url(images/pastor-italo.jpg) center top/cover no-repeat;filter:grayscale(1)}.p-reyes{background:url(images/pastor-reyes.jpg) center/contain no-repeat,linear-gradient(180deg,#717372,#5E5E5C);filter:grayscale(1)}.p-community{background:url(images/church-family.jpg) center/cover no-repeat;filter:grayscale(1)}.p-baptism{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.25)),url(images/baptism.jpg) center/cover no-repeat;filter:grayscale(1)}
+.p-youth{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/youth.jpg) center/cover no-repeat}.p-care{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/care.jpg) center/cover no-repeat}.p-sunday{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/sunday-service.jpg) center/cover no-repeat}.p-stage{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/worship-team.jpg) center/cover no-repeat}
+.p-kids{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/kids.jpg) center/cover no-repeat}.p-study{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/bible-study.jpg) center/cover no-repeat}.p-bbq{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/church-lunch.jpg) center/cover no-repeat}.p-roy{background:url(images/pastor-roy.jpg) center/contain no-repeat,#000000;filter:grayscale(1)}.p-china{background:#000000 url(images/pastor-china.jpg) center/contain no-repeat;filter:grayscale(1)}.p-italo{background:url(images/pastor-italo.jpg) center top/cover no-repeat;filter:grayscale(1)}.p-reyes{background:url(images/pastor-reyes.jpg) center/contain no-repeat,linear-gradient(180deg,#717372,#5E5E5C);filter:grayscale(1)}.p-community{background:url(images/church-family.jpg) center/cover no-repeat;filter:grayscale(1)}.p-baptism{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.25)),url(images/baptism.jpg) center/cover no-repeat;filter:grayscale(1)}
 .p-sound{background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.7)),url(images/sound-desk.jpg) center/cover no-repeat;filter:grayscale(1)}
 .tile{filter:grayscale(1);transition:filter .3s}.tile:hover{filter:grayscale(1) brightness(1.15)}
 .cz{transition:filter 1.4s ease}.cz.color{filter:none !important}.tile.cz.color:hover{filter:brightness(1.1) !important}
@@ -132,11 +132,11 @@ body.menu-open{overflow:hidden}
 <div class="mn-scrim" id="menuScrim" hidden></div>
 <nav class="mn" id="siteMenu" aria-label="Main menu" hidden>
   <div class="mn-pane mn-main" id="menuMain">
-    <a class="mn-item mn-feature" href="#new">Plan a visit</a>
-    <ul class="mn-list"><li><button type="button" class="mn-item mn-open" data-sub="sub0" aria-controls="sub0">Ministries<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></li><li><button type="button" class="mn-item mn-open" data-sub="sub1" aria-controls="sub1">Events<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></li><li><a class="mn-item" href="#baptism">Baptism</a></li><li><button type="button" class="mn-item mn-open" data-sub="sub3" aria-controls="sub3">Watch<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></li><li><button type="button" class="mn-item mn-open" data-sub="sub4" aria-controls="sub4">About<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></li><li><a class="mn-item" href="#connect">Connect</a></li><li><a class="mn-item" href="#give">Give</a></li></ul>
-    <ul class="mn-secondary"><li><a class="mn-sec" href="https://maps.app.goo.gl/LpYCoosURdkN7BuAA?g_st=ac" target="_blank" rel="noopener">Get directions</a></li><li><a class="mn-sec" href="https://facebook.com/allawahchurch" target="_blank" rel="noopener">Facebook</a></li><li><a class="mn-sec" href="https://instagram.com/allawahchurch" target="_blank" rel="noopener">Instagram</a></li><li><a class="mn-sec" href="https://www.youtube.com/@AllawahChurchOnline/streams" target="_blank" rel="noopener">YouTube</a></li><li><a class="mn-sec" href="https://open.spotify.com/show/4FTV8Dh5Ppu6lS1DZ7zf1P" target="_blank" rel="noopener">Spotify</a></li><li><a class="mn-sec" href="mailto:info@allawahchurch.com">Email us</a></li><li><a class="mn-sec" href="#">Child Safe Policy</a></li></ul>
+    <a class="mn-item mn-feature" href="visit.html">Plan a visit</a>
+    <ul class="mn-list"><li><button type="button" class="mn-item mn-open" data-sub="sub0" aria-controls="sub0">Community<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></li><li><a class="mn-item" href="events.html">Calendar</a></li><li><a class="mn-item" href="#baptism">Baptism</a></li><li><button type="button" class="mn-item mn-open" data-sub="sub3" aria-controls="sub3">Watch<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></li><li><button type="button" class="mn-item mn-open" data-sub="sub4" aria-controls="sub4">About<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></li><li><a class="mn-item" href="#give">Give</a></li></ul>
+    <ul class="mn-secondary"><li><a class="mn-sec" href="https://maps.app.goo.gl/LpYCoosURdkN7BuAA?g_st=ac" target="_blank" rel="noopener">Get directions</a></li><li><a class="mn-sec" href="https://facebook.com/allawahchurch" target="_blank" rel="noopener">Facebook</a></li><li><a class="mn-sec" href="https://instagram.com/allawahchurch" target="_blank" rel="noopener">Instagram</a></li><li><a class="mn-sec" href="https://www.youtube.com/@AllawahChurchOnline/streams" target="_blank" rel="noopener">YouTube</a></li><li><a class="mn-sec" href="https://open.spotify.com/show/4FTV8Dh5Ppu6lS1DZ7zf1P" target="_blank" rel="noopener">Spotify</a></li><li><a class="mn-sec" href="mailto:info@allawahchurch.com">Email us</a></li><li><a class="mn-sec" href="child-safe-policy.html">Child Safe Policy</a></li></ul>
   </div>
-  <div class="mn-pane mn-sub" id="sub0" hidden><button type="button" class="mn-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="mn-title">Ministries</div><ul class="mn-list"><li><a class="mn-item" href="#m-kids">Kids &amp; Mainly Music</a></li><li><a class="mn-item" href="#m-youth">Youth</a></li><li><a class="mn-item" href="#m-groups">Growth Groups</a></li><li><a class="mn-item" href="#m-care">Care &amp; Explore</a></li></ul></div><div class="mn-pane mn-sub" id="sub1" hidden><button type="button" class="mn-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="mn-title">Events</div><ul class="mn-list"><li><a class="mn-item" href="#events">Coming up</a></li><li><a class="mn-item" href="events.html">All events</a></li></ul></div><div class="mn-pane mn-sub" id="sub3" hidden><button type="button" class="mn-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="mn-title">Watch</div><ul class="mn-list"><li><a class="mn-item" href="https://www.youtube.com/@AllawahChurchOnline/streams" target="_blank" rel="noopener">Watch live</a></li><li><a class="mn-item" href="https://open.spotify.com/show/4FTV8Dh5Ppu6lS1DZ7zf1P" target="_blank" rel="noopener">Sermon podcast</a></li><li><a class="mn-item" href="https://www.youtube.com/AllawahYouth" target="_blank" rel="noopener">Allawah Youth</a></li></ul></div><div class="mn-pane mn-sub" id="sub4" hidden><button type="button" class="mn-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="mn-title">About</div><ul class="mn-list"><li><a class="mn-item" href="#about">Our pastors</a></li><li><a class="mn-item" href="#beliefs">What we believe</a></li><li><a class="mn-item" href="#mission">Mission &amp; values</a></li></ul></div>
+  <div class="mn-pane mn-sub" id="sub0" hidden><button type="button" class="mn-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="mn-title">Community</div><ul class="mn-list"><li><a class="mn-item" href="mainly-music.html">Mainly Music</a></li><li><a class="mn-item" href="care.html">Allawah Care</a></li><li><a class="mn-item" href="youth.html">Allawah Youth</a></li><li><a class="mn-item" href="growth-groups.html">Growth Groups</a></li><li><a class="mn-item" href="mission-philippines-2019.html">Philippines Mission Trip 2019</a></li></ul></div><div class="mn-pane mn-sub" id="sub3" hidden><button type="button" class="mn-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="mn-title">Watch</div><ul class="mn-list"><li><a class="mn-item" href="https://www.youtube.com/@AllawahChurchOnline/streams" target="_blank" rel="noopener">Watch live</a></li><li><a class="mn-item" href="https://open.spotify.com/show/4FTV8Dh5Ppu6lS1DZ7zf1P" target="_blank" rel="noopener">Sermon podcast</a></li><li><a class="mn-item" href="https://www.youtube.com/AllawahYouth" target="_blank" rel="noopener">Allawah Youth</a></li></ul></div><div class="mn-pane mn-sub" id="sub4" hidden><button type="button" class="mn-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><div class="mn-title">About</div><ul class="mn-list"><li><a class="mn-item" href="leadership.html">Leadership Team</a></li><li><a class="mn-item" href="beliefs.html">Beliefs</a></li><li><a class="mn-item" href="core-values.html">Core Values</a></li><li><a class="mn-item" href="contact.html">Contact Us</a></li><li><a class="mn-item" href="child-safe-policy.html">Child Safe Policy</a></li></ul></div>
   <div class="mn-foot">Sundays 10:30am · 67 Woids Avenue, Allawah</div>
 </nav>
 
@@ -216,9 +216,9 @@ body.menu-open{overflow:hidden}
     </a>
   
     <a class="tile cz p-youth" id="m-youth" data-pick="Youth" href="#connect" style="text-decoration:none; min-height:clamp(360px,42vw,560px); padding:clamp(24px,3vw,44px); display:flex; flex-direction:column; justify-content:flex-end; gap:8px">
-      <span style="font-size:14px; font-weight:600; color:#D6D6D6">Allawah Youth</span>
+      <span style="font-size:14px; font-weight:600; color:#D6D6D6">Fridays 7–9pm · High school</span>
       <span style="font-weight:900; font-size:clamp(40px,5vw,76px); line-height:0.9; letter-spacing:-0.05em; text-transform:uppercase">Youth</span>
-      <span style="font-size:16px; color:#E6E6E6; max-width:26em">A place for young people to belong, ask big questions and grow in faith.</span>
+      <span style="font-size:16px; color:#E6E6E6; max-width:26em">All about Jesus, growing as Christians, making new friends and sharing our lives together.</span>
     </a>
   
     <a class="tile cz p-study" id="m-groups" data-pick="Growth Groups" href="#connect" style="text-decoration:none; min-height:clamp(360px,42vw,560px); padding:clamp(24px,3vw,44px); display:flex; flex-direction:column; justify-content:flex-end; gap:8px">
@@ -230,7 +230,7 @@ body.menu-open{overflow:hidden}
     <a class="tile cz p-care" id="m-care" data-pick="Care &amp; Explore" href="#connect" style="text-decoration:none; min-height:clamp(360px,42vw,560px); padding:clamp(24px,3vw,44px); display:flex; flex-direction:column; justify-content:flex-end; gap:8px">
       <span style="font-size:14px; font-weight:600; color:#D6D6D6">Care &amp; exploring faith</span>
       <span style="font-weight:900; font-size:clamp(40px,5vw,76px); line-height:0.9; letter-spacing:-0.05em; text-transform:uppercase">Care &amp; Explore</span>
-      <span style="font-size:16px; color:#E6E6E6; max-width:26em">Allawah Care supports our community. Christianity Explored asks: who is Jesus, and why does it matter?</span>
+      <span style="font-size:16px; color:#E6E6E6; max-width:26em">Allawah Care provides food and clothing to people in need. Christianity Explored asks: who is Jesus, and why does it matter?</span>
     </a>
   
 </section>
@@ -279,26 +279,26 @@ body.menu-open{overflow:hidden}
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:16px">
       
         <div class="tile cz p-sunday" style="border-radius:8px; min-height:380px; padding:28px; display:flex; flex-direction:column; justify-content:space-between">
-          <span style="align-self:flex-start; background:#FFFFFF; color:#000000; font-weight:800; font-size:14px; padding:6px 12px; border-radius:999px; white-space:nowrap">29 Nov</span>
+          <span style="align-self:flex-start; background:#FFFFFF; color:#000000; font-weight:800; font-size:14px; padding:6px 12px; border-radius:999px; white-space:nowrap">Every Sunday</span>
           <div>
             <div style="font-weight:900; font-size:32px; line-height:0.95; letter-spacing:-0.04em; text-transform:uppercase">Sunday Service</div>
             <div style="margin-top:8px; color:#D6D6D6; font-size:15px; white-space:nowrap">10:30am – 12:00pm</div>
           </div>
         </div>
       
-        <div class="tile cz p-nights" style="border-radius:8px; min-height:380px; padding:28px; display:flex; flex-direction:column; justify-content:space-between">
-          <span style="align-self:flex-start; background:#FFFFFF; color:#000000; font-weight:800; font-size:14px; padding:6px 12px; border-radius:999px; white-space:nowrap">29 Nov</span>
-          <div>
-            <div style="font-weight:900; font-size:32px; line-height:0.95; letter-spacing:-0.04em; text-transform:uppercase">Allawah Nights</div>
-            <div style="margin-top:8px; color:#D6D6D6; font-size:15px; white-space:nowrap">Times TBC</div>
-          </div>
-        </div>
-      
         <div class="tile cz p-bbq" style="border-radius:8px; min-height:380px; padding:28px; display:flex; flex-direction:column; justify-content:space-between">
-          <span style="align-self:flex-start; background:#FFFFFF; color:#000000; font-weight:800; font-size:14px; padding:6px 12px; border-radius:999px; white-space:nowrap">6 Dec</span>
+          <span style="align-self:flex-start; background:#FFFFFF; color:#000000; font-weight:800; font-size:14px; padding:6px 12px; border-radius:999px; white-space:nowrap">Sun 6 Dec</span>
           <div>
             <div style="font-weight:900; font-size:32px; line-height:0.95; letter-spacing:-0.04em; text-transform:uppercase">Church Lunch</div>
             <div style="margin-top:8px; color:#D6D6D6; font-size:15px; white-space:nowrap">12:00pm – 2:00pm</div>
+          </div>
+        </div>
+      
+        <div class="tile cz p-stage" style="border-radius:8px; min-height:380px; padding:28px; display:flex; flex-direction:column; justify-content:space-between">
+          <span style="align-self:flex-start; background:#FFFFFF; color:#000000; font-weight:800; font-size:14px; padding:6px 12px; border-radius:999px; white-space:nowrap">Sun 20 Dec</span>
+          <div>
+            <div style="font-weight:900; font-size:32px; line-height:0.95; letter-spacing:-0.04em; text-transform:uppercase">Christmas Service</div>
+            <div style="margin-top:8px; color:#D6D6D6; font-size:15px; white-space:nowrap">5:00pm</div>
           </div>
         </div>
       
@@ -482,7 +482,7 @@ body.menu-open{overflow:hidden}
 <footer style="padding:72px 32px 32px">
   <div style="max-width:1400px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:32px">
     <div style="font-weight:900; font-size:36px; letter-spacing:-0.04em">allawah</div>
-    <div style="font-size:15px; color:#A8A8A8">Sundays 10:30am<br>St George Christian School<br>67 Woids Avenue, Allawah NSW</div>
+    <div style="font-size:15px; color:#A8A8A8">Sundays 10:30am<br>St George Christian School<br>67 Woids Avenue, Allawah NSW 2218</div>
     <div style="display:flex; flex-direction:column; gap:6px; font-size:15px; font-weight:600">
       <a href="https://instagram.com/allawahchurch">Instagram</a>
       <a href="https://facebook.com/allawahchurch">Facebook</a>
@@ -490,8 +490,11 @@ body.menu-open{overflow:hidden}
       <a href="https://open.spotify.com/show/4FTV8Dh5Ppu6lS1DZ7zf1P">Spotify</a>
     </div>
     <div style="display:flex; flex-direction:column; gap:6px; font-size:15px; color:#A8A8A8">
-      <a href="#beliefs" style="color:#A8A8A8">Beliefs &amp; values</a>
-      <a href="#about" style="color:#A8A8A8">Child Safe Policy</a>
+      <a href="leadership.html" style="color:#A8A8A8">Leadership team</a>
+      <a href="beliefs.html" style="color:#A8A8A8">Beliefs</a>
+      <a href="core-values.html" style="color:#A8A8A8">Core values</a>
+      <a href="child-safe-policy.html" style="color:#A8A8A8">Child Safe Policy</a>
+      <a href="contact.html" style="color:#A8A8A8">Contact us</a>
       <span><a href="mailto:info@allawahchurch.com" style="color:inherit; text-decoration:underline; text-underline-offset:3px">info@allawahchurch.com</a></span>
     </div>
   </div>
@@ -522,6 +525,11 @@ body.menu-open{overflow:hidden}
     document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-interest') === want ? 'true' : 'false'); });
   });
 
+  // Arriving from another page with ?interest=Youth pre-selects that option
+  try {
+    var want = new URLSearchParams(location.search).get('interest');
+    if (want) document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-interest').replace('&amp;', '&') === want ? 'true' : 'false'); });
+  } catch (err) {}
   // Copy bank details
   document.querySelectorAll('.copy').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -541,7 +549,7 @@ body.menu-open{overflow:hidden}
   });
 })();
 </script>
-<script src="announcement.js?v=202611302338"></script>
+<script src="announcement.js?v=202612010001"></script>
 <script>
 (function () {
   var c = window.ALLAWAH_BANNER, box = document.getElementById('announcement');

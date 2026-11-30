@@ -5,6 +5,15 @@ Static website — no build step needed.
 - `index.html` — homepage
 - `events.html` — full events page
 - `images/` — all photos (keep this folder next to the HTML files)
+- `announcement.js` — the editable announcement banner
+
+## Announcement banner (e.g. Christmas)
+The red banner on the homepage and events page is controlled by **`announcement.js`** — no other files need changing.
+1. On GitHub, open `announcement.js` and tap the pencil (Edit) icon.
+2. Change the words between the quote marks — title, date, time, place, buttons.
+3. `show: false` turns the banner off. `showFrom` / `hideAfter` make it appear and disappear by themselves.
+4. `theme` can be `"christmas"` (red), `"dark"` or `"light"` — reuse it for Easter, camps or special events.
+5. Tap **Commit changes**. The site updates in about a minute.
 
 ## Publish with GitHub Pages
 1. Upload `index.html`, `events.html`, `README.md` and the whole `images` folder to the root of your repository.

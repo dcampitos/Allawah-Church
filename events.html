@@ -24,6 +24,27 @@ input:focus,a:focus-visible,button:focus-visible{outline:2px solid #FFFFFF;outli
 
 .filt{background:transparent;color:#FFFFFF}.filt[aria-pressed="true"]{background:#FFFFFF;color:#000000}
 html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
+
+/* announcement banner */
+.ann{background:#000000;padding:clamp(20px,3vw,40px) 32px}
+.ann-card{position:relative;max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;border-radius:12px;overflow:hidden}
+.ann-christmas .ann-card{background:#9E1B22;color:#FFFFFF}.ann-dark .ann-card{background:#141414;color:#FFFFFF;border:1px solid #2E2E2E}.ann-light .ann-card{background:#FFFFFF;color:#000000}
+.ann-body{position:relative;z-index:1;flex:1 1 min(100%,560px);min-width:0;padding:clamp(28px,4.5vw,64px);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.ann-label{font-size:14px;font-weight:800;padding:6px 14px;border-radius:999px;border:1.5px solid currentColor}
+.ann-title{margin:0;font-weight:900;font-size:clamp(40px,6.4vw,104px);line-height:.88;letter-spacing:-.055em;text-transform:uppercase;max-width:9em}
+.ann-when{font-weight:800;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.01em}
+.ann-where,.ann-text{margin:0;font-size:17px;opacity:.88;max-width:34em}
+.ann-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.ann-btn{text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;min-height:50px;display:inline-flex;align-items:center;border:1.5px solid currentColor}
+.ann-btn.solid{background:#FFFFFF;color:#000000;border-color:#FFFFFF}.ann-light .ann-btn.solid{background:#000000;color:#FFFFFF;border-color:#000000}
+.ann-btn:not(.solid){color:inherit}
+.ann-side{flex:1 1 min(100%,380px);min-height:280px;position:relative;display:flex;align-items:center;justify-content:center}
+.ann-photo{background-size:cover;background-position:center}
+.ann-count{position:relative;z-index:1;text-align:center;line-height:.9}
+.ann-count b{display:block;font-weight:900;font-size:clamp(88px,12vw,180px);letter-spacing:-.06em}
+.ann-count span{display:block;font-weight:800;font-size:18px;margin-top:8px;text-transform:uppercase;letter-spacing:.02em}
+.ann-star{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+.ann-photo .ann-count{background:rgba(0,0,0,.55);color:#FFFFFF;padding:20px 26px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -45,6 +66,8 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
     <p style="margin:24px 0 0; font-size:clamp(18px,1.6vw,22px); color:#BDBDBD; max-width:32em">Sunday gatherings, kids and family programs, groups and special nights. Everyone's welcome.</p>
   </div>
 </section>
+
+<section id="announcement" hidden></section>
 
 <!-- FILTERS -->
 <div style="position:sticky; top:64px; z-index:15; background:#000000; border-bottom:1px solid #1E1E1E">
@@ -220,6 +243,53 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-f')); }); });
   apply('all');
+})();
+</script>
+<script src="announcement.js"></script>
+<script>
+(function () {
+  var c = window.ALLAWAH_BANNER, box = document.getElementById('announcement');
+  if (!c || !box || !c.show) return;
+  function day(s) { if (!s) return null; var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var from = day(c.showFrom), until = day(c.hideAfter);
+  if ((from && today < from) || (until && today > until)) return;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  box.className = 'ann ann-' + (c.theme || 'christmas');
+  box.setAttribute('aria-label', c.label || 'Announcement');
+  var card = el('div', 'ann-card'), body = el('div', 'ann-body');
+  if (c.label) body.appendChild(el('span', 'ann-label', c.label));
+  if (c.title) body.appendChild(el('h2', 'ann-title', c.title));
+  if (c.when) body.appendChild(el('div', 'ann-when', c.when));
+  if (c.where) body.appendChild(el('p', 'ann-where', c.where));
+  if (c.text) body.appendChild(el('p', 'ann-text', c.text));
+  var btns = el('div', 'ann-btns');
+  [[c.button, c.link, 'solid'], [c.button2, c.link2, '']].forEach(function (b) {
+    if (!b[0] || !b[1]) return;
+    var a = el('a', 'ann-btn ' + b[2], b[0]); a.href = b[1];
+    if (/^https?:/.test(b[1])) { a.target = '_blank'; a.rel = 'noopener'; }
+    btns.appendChild(a);
+  });
+  if (btns.childNodes.length) body.appendChild(btns);
+  card.appendChild(body);
+  var side = el('div', 'ann-side');
+  if (c.image) { side.className += ' ann-photo'; side.style.backgroundImage = 'url("' + encodeURI(c.image) + '")'; }
+  else {
+    side.innerHTML = '<svg class="ann-star" viewBox="0 0 100 100" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.2" d="M50 6 L61 38 L95 38 L67 58 L78 92 L50 71 L22 92 L33 58 L5 38 L39 38 Z"/></svg>';
+  }
+  var ev = day(c.date);
+  if (ev) {
+    var n = Math.round((ev - today) / 86400000);
+    if (n >= 0) {
+      var cnt = el('div', 'ann-count');
+      cnt.appendChild(el('b', '', n === 0 ? 'Today' : String(n)));
+      cnt.appendChild(el('span', '', n === 0 ? 'See you there' : (n === 1 ? 'day to go' : 'days to go')));
+      side.appendChild(cnt);
+    }
+  }
+  if (c.image || ev) card.appendChild(side);
+  box.appendChild(card);
+  box.hidden = false;
 })();
 </script>
 </body>

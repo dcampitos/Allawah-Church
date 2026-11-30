@@ -77,6 +77,16 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
 .ann-dark .ann-list li,.ann-dark .ann-when{color:#FFFFFF}.ann-light .ann-list li,.ann-light .ann-when{color:#000000}
 @media (max-width:640px){.ann-logo{flex-basis:100%;max-width:280px;margin:0 auto}.ann-list{grid-template-columns:minmax(0,1fr)}}
 
+.ann-share{gap:8px;background:none;cursor:pointer;font-family:inherit}
+.ann-pop{position:absolute;left:0;bottom:calc(100% + 10px);z-index:5;width:min(320px,calc(100vw - 60px));background:#FFFFFF;color:#1A1A1A;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.12);padding:8px;display:flex;flex-direction:column}
+.ann-pop[hidden]{display:none}
+.ann-pop-h{padding:10px 12px 6px;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.02em}
+.ann-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:10px 12px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer;color:#1A1A1A;text-decoration:none;font:inherit}
+.ann-opt:hover,.ann-opt:focus-visible{background:#F3ECE2}
+.ann-opt b{font-size:15px;font-weight:800}.ann-opt span{font-size:13px;color:#666666;overflow-wrap:anywhere}
+.ann-msg{padding:6px 12px 8px;font-size:13px;font-weight:700;color:#334F1F;min-height:0}
+.ann-msg:empty{display:none}
+
 /* ===== floating header + slide-in menu ===== */
 html{scroll-padding-top:84px}
 .sh{position:fixed;top:0;left:0;right:0;z-index:60;height:72px;padding:0 max(20px,calc((100% - 1400px)/2 + 32px));display:flex;align-items:center;justify-content:space-between;gap:16px;color:#FFFFFF;transition:background .3s,box-shadow .3s}
@@ -599,6 +609,44 @@ body.menu-open{overflow:hidden}
     if (/^https?:/.test(b[1])) { a.target = '_blank'; a.rel = 'noopener'; }
     btns.appendChild(a);
   });
+  if (c.share !== false) {
+    var SHARE_ICO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>';
+    var sb = el('button', 'ann-btn ann-share'); sb.type = 'button'; sb.innerHTML = SHARE_ICO + '<span>Share</span>';
+    sb.setAttribute('aria-haspopup', 'true'); sb.setAttribute('aria-expanded', 'false');
+    btns.appendChild(sb);
+    var url = c.shareUrl || (location.origin + location.pathname.replace(/[^\/]*$/, '') + 'index.html#announcement');
+    if (location.protocol === 'file:') url = 'https://dcampitos.github.io/Allawah-Church/#announcement';
+    var title = c.shareTitle || c.title || 'Allawah Church';
+    var text = c.shareText || ((c.title || '') + ' — ' + (c.when || '') + (c.where ? ', ' + c.where : '') + '. Everyone welcome!');
+    var pop = el('div', 'ann-pop'); pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Share this event');
+    pop.innerHTML = '<div class="ann-pop-h">Share this event</div>';
+    function opt(label, sub, fn) { var b = el('button', 'ann-opt'); b.type = 'button'; b.appendChild(el('b', '', label)); b.appendChild(el('span', '', sub)); b.addEventListener('click', fn); pop.appendChild(b); return b; }
+    var msg = el('div', 'ann-msg'); msg.setAttribute('aria-live', 'polite');
+    function note(t) { msg.textContent = t; }
+    opt('Send a link', 'Opens your phone’s share menu', function () {
+      if (navigator.share) { navigator.share({ title: title, text: text, url: url }).catch(function () {}); }
+      else copy(url, 'Link copied — paste it into a message');
+    });
+    if (c.shareImage) opt('Send as an image', 'Shares the event flyer picture', function () {
+      fetch(c.shareImage).then(function (r) { return r.blob(); }).then(function (blob) {
+        var f = new File([blob], 'allawah-christmas.jpg', { type: blob.type || 'image/jpeg' });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: title, text: text + ' ' + url });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'allawah-christmas.jpg'; document.body.appendChild(a); a.click(); a.remove();
+        note('Image saved — attach it to a message or post');
+      }).catch(function (e) { if (!e || e.name !== 'AbortError') note('Could not share the image on this device'); });
+    });
+    opt('Copy link', url.replace(/^https?:\/\//, ''), function () { copy(url, 'Link copied'); });
+    pop.appendChild(msg);
+    function copy(t, okMsg) {
+      var done = function () { note(okMsg); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () { note(t); }); else note(t);
+    }
+    function toggle(show) { pop.hidden = !show; sb.setAttribute('aria-expanded', show ? 'true' : 'false'); if (show) note(''); }
+    sb.addEventListener('click', function (e) { e.stopPropagation(); toggle(pop.hidden); });
+    document.addEventListener('click', function (e) { if (!pop.hidden && !pop.contains(e.target) && e.target !== sb) toggle(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { toggle(false); sb.focus(); } });
+    btns.style.position = 'relative'; btns.appendChild(pop);
+  }
   if (btns.childNodes.length) body.appendChild(btns);
   inner.appendChild(body); card.appendChild(inner); box.appendChild(card);
   box.hidden = false;

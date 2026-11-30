@@ -41,6 +41,10 @@ window.ALLAWAH_BANNER = {
     { icon: "grill", text: "Sausage sizzle" }
   ],
 
+  // Share button: shares a link to the site, or this picture of the event
+  share: true,
+  shareImage: "images/christmas-share.jpg",
+
   // Buttons (leave the text "" to hide a button)
   button:  "Get directions",
   link:    "https://maps.app.goo.gl/LpYCoosURdkN7BuAA?g_st=ac",

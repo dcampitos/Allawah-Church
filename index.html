@@ -35,8 +35,19 @@ input:focus,textarea:focus,a:focus-visible,button:focus-visible{outline:2px soli
 html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
 /* ===== announcement banner ===== */
 .ann{background:#000000;padding:clamp(20px,3vw,36px) 20px}
-.ann-card{max-width:1080px;margin:0 auto;border-radius:6px;padding:9px;
-  background:repeating-linear-gradient(135deg,#8F2124 0 18px,#F7EFE4 18px 26px,#334F1F 26px 44px,#F7EFE4 44px 52px)}
+.ann-card{position:relative;max-width:1080px;margin:0 auto;border-radius:6px;padding:9px;overflow:hidden;background:#F7EFE4}
+/* airmail border: four strips whose stripes travel clockwise around the card */
+.ann-edge{position:absolute;background:repeating-linear-gradient(135deg,#8F2124 0 18px,#F7EFE4 18px 26px,#334F1F 26px 44px,#F7EFE4 44px 52px);animation:ann-x 2.6s linear infinite}
+.ann-edge.t{top:0;left:0;right:0;height:9px}
+.ann-edge.b{bottom:0;left:0;right:0;height:9px;animation-name:ann-xr}
+.ann-edge.r{top:0;bottom:0;right:0;width:9px;animation-name:ann-y}
+.ann-edge.l{top:0;bottom:0;left:0;width:9px;animation-name:ann-yr}
+@keyframes ann-x{from{background-position:0 0}to{background-position:73.539px 0}}
+@keyframes ann-xr{from{background-position:0 0}to{background-position:-73.539px 0}}
+@keyframes ann-y{from{background-position:0 0}to{background-position:0 73.539px}}
+@keyframes ann-yr{from{background-position:0 0}to{background-position:0 -73.539px}}
+.ann-inner{position:relative;z-index:1}
+@media (prefers-reduced-motion: reduce){.ann-edge{animation:none}}
 .ann-inner{background:#F7EFE4;color:#8F2124;border-radius:2px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;padding:clamp(20px,3.2vw,36px) clamp(20px,3.6vw,44px)}
 .ann-logo{flex:0 1 340px;min-width:0;display:block}
 .ann-logo img{display:block;width:100%;height:auto}
@@ -57,7 +68,7 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
 .ann-btn.solid{background:#8F2124;color:#F7EFE4}
 .ann-title{margin:0;font-weight:900;font-size:clamp(32px,4.4vw,60px);line-height:.9;letter-spacing:-.05em;text-transform:uppercase}
 /* plain themes for other events */
-.ann-dark .ann-card,.ann-light .ann-card{background:none;padding:0}
+.ann-dark .ann-card,.ann-light .ann-card{background:none;padding:0}.ann-dark .ann-edge,.ann-light .ann-edge{display:none}
 .ann-dark .ann-inner{background:#141414;color:#FFFFFF;border:1px solid #2E2E2E}.ann-light .ann-inner{background:#FFFFFF;color:#000000}
 .ann-dark .ann-where,.ann-dark .ann-note,.ann-dark .ann-label{color:#BDBDBD}.ann-light .ann-where,.ann-light .ann-note,.ann-light .ann-label{color:#444444}
 .ann-dark .ann-when,.ann-light .ann-when{font-family:inherit;letter-spacing:0;text-transform:none}
@@ -554,6 +565,7 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
   box.className = 'ann ann-' + (c.theme || 'christmas');
   box.setAttribute('aria-label', c.title || c.label || 'Announcement');
   var card = el('div', 'ann-card'), inner = el('div', 'ann-inner'), body = el('div', 'ann-body');
+  ['t', 'r', 'b', 'l'].forEach(function (s) { var e = el('span', 'ann-edge ' + s); e.setAttribute('aria-hidden', 'true'); card.appendChild(e); });
   if (c.logo) {
     var lw = el('div', 'ann-logo'), img = el('img');
     img.src = c.logo; img.alt = c.title || ''; img.loading = 'lazy'; lw.appendChild(img); inner.appendChild(lw);

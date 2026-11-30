@@ -36,18 +36,17 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
 /* ===== announcement banner ===== */
 .ann{background:#000000;padding:clamp(20px,3vw,36px) 20px}
 .ann-card{position:relative;max-width:1080px;margin:0 auto;border-radius:6px;padding:9px;overflow:hidden;background:#F7EFE4}
-/* airmail border: four strips whose stripes travel clockwise around the card */
-.ann-edge{position:absolute;background:repeating-linear-gradient(135deg,#8F2124 0 18px,#F7EFE4 18px 26px,#334F1F 26px 44px,#F7EFE4 44px 52px);animation:ann-x 2.6s linear infinite}
-.ann-edge.t{top:0;left:0;right:0;height:9px}
-.ann-edge.b{bottom:0;left:0;right:0;height:9px;animation-name:ann-xr}
-.ann-edge.r{top:0;bottom:0;right:0;width:9px;animation-name:ann-y}
-.ann-edge.l{top:0;bottom:0;left:0;width:9px;animation-name:ann-yr}
-@keyframes ann-x{from{background-position:0 0}to{background-position:73.539px 0}}
-@keyframes ann-xr{from{background-position:0 0}to{background-position:-73.539px 0}}
-@keyframes ann-y{from{background-position:0 0}to{background-position:0 73.539px}}
-@keyframes ann-yr{from{background-position:0 0}to{background-position:0 -73.539px}}
-.ann-inner{position:relative;z-index:1}
-@media (prefers-reduced-motion: reduce){.ann-edge{animation:none}}
+/* airmail border (static) */
+.ann-christmas .ann-card{background:repeating-linear-gradient(135deg,#8F2124 0 18px,#F7EFE4 18px 26px,#334F1F 26px 44px,#F7EFE4 44px 52px)}
+/* very subtle falling snow inside the card */
+.ann-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ann-flake{position:absolute;top:-6%;animation:ann-fall linear infinite}
+.ann-flake svg{display:block;width:100%;height:100%;animation:ann-sway ease-in-out infinite alternate}
+@keyframes ann-fall{to{top:104%}}
+@keyframes ann-sway{from{transform:translateX(-10px) rotate(0deg)}to{transform:translateX(10px) rotate(60deg)}}
+.ann-logo,.ann-body{position:relative;z-index:1}
+.ann-inner{position:relative;z-index:1;overflow:hidden}
+@media (prefers-reduced-motion: reduce){.ann-flake,.ann-flake svg{animation:none}}
 .ann-inner{background:#F7EFE4;color:#8F2124;border-radius:2px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;padding:clamp(20px,3.2vw,36px) clamp(20px,3.6vw,44px)}
 .ann-logo{flex:0 1 340px;min-width:0;display:block}
 .ann-logo img{display:block;width:100%;height:auto}
@@ -68,7 +67,7 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
 .ann-btn.solid{background:#8F2124;color:#F7EFE4}
 .ann-title{margin:0;font-weight:900;font-size:clamp(32px,4.4vw,60px);line-height:.9;letter-spacing:-.05em;text-transform:uppercase}
 /* plain themes for other events */
-.ann-dark .ann-card,.ann-light .ann-card{background:none;padding:0}.ann-dark .ann-edge,.ann-light .ann-edge{display:none}
+.ann-dark .ann-card,.ann-light .ann-card{background:none;padding:0}
 .ann-dark .ann-inner{background:#141414;color:#FFFFFF;border:1px solid #2E2E2E}.ann-light .ann-inner{background:#FFFFFF;color:#000000}
 .ann-dark .ann-where,.ann-dark .ann-note,.ann-dark .ann-label{color:#BDBDBD}.ann-light .ann-where,.ann-light .ann-note,.ann-light .ann-label{color:#444444}
 .ann-dark .ann-when,.ann-light .ann-when{font-family:inherit;letter-spacing:0;text-transform:none}
@@ -565,7 +564,23 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
   box.className = 'ann ann-' + (c.theme || 'christmas');
   box.setAttribute('aria-label', c.title || c.label || 'Announcement');
   var card = el('div', 'ann-card'), inner = el('div', 'ann-inner'), body = el('div', 'ann-body');
-  ['t', 'r', 'b', 'l'].forEach(function (s) { var e = el('span', 'ann-edge ' + s); e.setAttribute('aria-hidden', 'true'); card.appendChild(e); });
+  if ((c.theme || 'christmas') === 'christmas' && c.snow !== false) {
+    var snow = el('div', 'ann-snow'); snow.setAttribute('aria-hidden', 'true');
+    var FLAKE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>';
+    var tones = ['rgba(143,33,36,.14)', 'rgba(51,79,31,.14)', 'rgba(43,90,104,.12)', 'rgba(143,33,36,.10)'];
+    for (var i = 0; i < 14; i++) {
+      var f = el('span', 'ann-flake'), size = 8 + Math.random() * 10, dur = 14 + Math.random() * 12;
+      f.innerHTML = FLAKE;
+      f.style.left = (Math.random() * 96) + '%';
+      f.style.width = f.style.height = size.toFixed(1) + 'px';
+      f.style.color = tones[i % tones.length];
+      f.style.animationDuration = dur.toFixed(1) + 's';
+      f.style.animationDelay = (-Math.random() * dur).toFixed(1) + 's';
+      f.firstChild.style.animationDuration = (3 + Math.random() * 3).toFixed(1) + 's';
+      snow.appendChild(f);
+    }
+    inner.appendChild(snow);
+  }
   if (c.logo) {
     var lw = el('div', 'ann-logo'), img = el('img');
     img.src = c.logo; img.alt = c.title || ''; img.loading = 'lazy'; lw.appendChild(img); inner.appendChild(lw);

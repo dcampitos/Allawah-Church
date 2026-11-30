@@ -8,11 +8,11 @@ Static website — no build step needed.
 - `announcement.js` — the editable announcement banner
 
 ## Announcement banner (e.g. Christmas)
-The red banner on the homepage and events page is controlled by **`announcement.js`** — no other files need changing.
+The announcement banner on the homepage and events page is controlled by **`announcement.js`** — no other files need changing.
 1. On GitHub, open `announcement.js` and tap the pencil (Edit) icon.
 2. Change the words between the quote marks — title, date, time, place, buttons.
 3. `show: false` turns the banner off. `showFrom` / `hideAfter` make it appear and disappear by themselves.
-4. `theme` can be `"christmas"` (red), `"dark"` or `"light"` — reuse it for Easter, camps or special events.
+4. `theme` can be `"christmas"`, `"dark"` or `"light"`. Set `logo` to an image in `images/` (or `""` to show the title as text) and pick an icon for each line in `highlights` — reuse it for Easter, camps or special events.
 5. Tap **Commit changes**. The site updates in about a minute.
 
 ## Publish with GitHub Pages

@@ -636,10 +636,6 @@ body.menu-open{overflow:hidden}
       }).catch(function (e) { if (!e || e.name !== 'AbortError') note('Could not share the image on this device'); });
     });
     opt('Copy link', url.replace(/^https?:\/\//, ''), function () { copy(url, 'Link copied'); });
-    var wa = el('a', 'ann-opt'); wa.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url); wa.target = '_blank'; wa.rel = 'noopener';
-    wa.appendChild(el('b', '', 'WhatsApp')); wa.appendChild(el('span', '', 'Send in a chat')); pop.appendChild(wa);
-    var fb = el('a', 'ann-opt'); fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url); fb.target = '_blank'; fb.rel = 'noopener';
-    fb.appendChild(el('b', '', 'Facebook')); fb.appendChild(el('span', '', 'Post to your page')); pop.appendChild(fb);
     pop.appendChild(msg);
     function copy(t, okMsg) {
       var done = function () { note(okMsg); };

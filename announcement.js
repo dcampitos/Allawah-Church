@@ -12,8 +12,9 @@ window.ALLAWAH_BANNER = {
   // Style: "christmas" (cream with red & green airmail border), "dark" or "light"
   theme: "christmas",
 
-  // Gentle falling snowflakes on the Christmas style (true or false)
-  snow: true,
+  // Twinkling stars around the logo and falling snowflakes (true or false)
+  stars: true,
+  snow: false,
 
   // The banner appears from this date and disappears after this date (YYYY-MM-DD)
   showFrom: "2026-11-30",

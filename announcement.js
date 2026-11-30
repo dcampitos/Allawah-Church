@@ -14,15 +14,15 @@ window.ALLAWAH_BANNER = {
 
   // The banner appears from this date and disappears after this date (YYYY-MM-DD)
   showFrom: "2026-11-30",
-  hideAfter: "2026-12-25",
+  hideAfter: "2026-12-20",
 
   // The event date — used for the "X days to go" countdown. Leave "" for no countdown.
-  date: "2026-12-25",
+  date: "2026-12-20",
 
   // The words on the banner
   label:  "Christmas at Allawah",
-  title:  "Christmas Day Service",
-  when:   "Friday 25 December · Time TBC",
+  title:  "Christmas Service",
+  when:   "Sunday 20 December · 10:30am",
   where:  "St George Christian School, 67 Woids Avenue, Allawah",
   text:   "Celebrate the birth of Jesus with the whole church family. Bring a friend — everyone's welcome.",
 

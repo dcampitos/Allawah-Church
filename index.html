@@ -38,12 +38,6 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
 .ann-card{position:relative;max-width:1080px;margin:0 auto;border-radius:6px;padding:9px;overflow:hidden;background:#F7EFE4}
 /* airmail border (static) */
 .ann-christmas .ann-card{background:repeating-linear-gradient(135deg,#8F2124 0 18px,#F7EFE4 18px 26px,#334F1F 26px 44px,#F7EFE4 44px 52px)}
-/* very subtle falling snow inside the card */
-.ann-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.ann-flake{position:absolute;top:-6%;animation:ann-fall linear infinite;filter:drop-shadow(0 0 1.5px rgba(90,60,50,.45)) drop-shadow(0 1px 2px rgba(90,60,50,.25))}
-.ann-flake svg{display:block;width:100%;height:100%;animation:ann-sway ease-in-out infinite alternate}
-@keyframes ann-fall{to{top:104%}}
-@keyframes ann-sway{from{transform:translateX(-10px) rotate(0deg)}to{transform:translateX(10px) rotate(60deg)}}
 .ann-logo,.ann-body{position:relative;z-index:1}
 .ann-inner{position:relative;z-index:1;overflow:hidden}
 /* twinkling stars around the event logo */
@@ -52,7 +46,7 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
 .ann-star{position:absolute;color:#FFFFFF;transform:translate(-50%,-50%);filter:drop-shadow(0 0 1.5px rgba(143,33,36,.8)) drop-shadow(0 0 8px rgba(236,167,90,.9));animation:ann-twinkle ease-in-out infinite}
 .ann-star svg{display:block;width:100%;height:100%}
 @keyframes ann-twinkle{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0deg)}50%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(90deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(180deg)}}
-@media (prefers-reduced-motion: reduce){.ann-flake,.ann-flake svg,.ann-star{animation:none}.ann-star{opacity:.8}}
+@media (prefers-reduced-motion: reduce){.ann-star{animation:none;opacity:.8}}
 .ann-inner{background:#F7EFE4;color:#8F2124;border-radius:2px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;padding:clamp(20px,3.2vw,36px) clamp(20px,3.6vw,44px)}
 .ann-logo{flex:0 1 340px;min-width:0;display:block}
 .ann-logo img{display:block;width:100%;height:auto}
@@ -570,23 +564,6 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
   box.className = 'ann ann-' + (c.theme || 'christmas');
   box.setAttribute('aria-label', c.title || c.label || 'Announcement');
   var card = el('div', 'ann-card'), inner = el('div', 'ann-inner'), body = el('div', 'ann-body');
-  if ((c.theme || 'christmas') === 'christmas' && c.snow === true) {
-    var snow = el('div', 'ann-snow'); snow.setAttribute('aria-hidden', 'true');
-    var FLAKE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>';
-    var tones = ['#FFFFFF'];
-    for (var i = 0; i < 14; i++) {
-      var f = el('span', 'ann-flake'), size = 11 + Math.random() * 11, dur = 14 + Math.random() * 12;
-      f.innerHTML = FLAKE;
-      f.style.left = (Math.random() * 96) + '%';
-      f.style.width = f.style.height = size.toFixed(1) + 'px';
-      f.style.color = tones[i % tones.length];
-      f.style.animationDuration = dur.toFixed(1) + 's';
-      f.style.animationDelay = (-Math.random() * dur).toFixed(1) + 's';
-      f.firstChild.style.animationDuration = (3 + Math.random() * 3).toFixed(1) + 's';
-      snow.appendChild(f);
-    }
-    inner.appendChild(snow);
-  }
   if (c.stars !== false && (c.theme || 'christmas') === 'christmas') {
     var sky = el('div', 'ann-sky'); sky.setAttribute('aria-hidden', 'true');
     var SPARK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.5 4.7 10.9 12 12-7.3 1.1-11.2 5.5-12 12-.8-6.5-4.7-10.9-12-12C7.3 10.9 11.2 6.5 12 0z"/></svg>';

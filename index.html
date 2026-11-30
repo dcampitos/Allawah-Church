@@ -541,7 +541,7 @@ body.menu-open{overflow:hidden}
   });
 })();
 </script>
-<script src="announcement.js"></script>
+<script src="announcement.js?v=202611302338"></script>
 <script>
 (function () {
   var c = window.ALLAWAH_BANNER, box = document.getElementById('announcement');
@@ -627,6 +627,7 @@ body.menu-open{overflow:hidden}
       if (navigator.share) { navigator.share({ title: title, text: text, url: url }).catch(function () {}); }
       else copy(url, 'Link copied — paste it into a message');
     });
+    if (!c.shareImage && (c.theme || 'christmas') === 'christmas') c.shareImage = 'images/christmas-share.jpg';
     if (c.shareImage) opt('Send as an image', 'Shares the event flyer picture', function () {
       fetch(c.shareImage).then(function (r) { return r.blob(); }).then(function (blob) {
         var f = new File([blob], 'allawah-christmas.jpg', { type: blob.type || 'image/jpeg' });

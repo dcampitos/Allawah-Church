@@ -40,7 +40,7 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
 .ann-christmas .ann-card{background:repeating-linear-gradient(135deg,#8F2124 0 18px,#F7EFE4 18px 26px,#334F1F 26px 44px,#F7EFE4 44px 52px)}
 /* very subtle falling snow inside the card */
 .ann-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.ann-flake{position:absolute;top:-6%;animation:ann-fall linear infinite}
+.ann-flake{position:absolute;top:-6%;animation:ann-fall linear infinite;filter:drop-shadow(0 0 1.5px rgba(90,60,50,.45)) drop-shadow(0 1px 2px rgba(90,60,50,.25))}
 .ann-flake svg{display:block;width:100%;height:100%;animation:ann-sway ease-in-out infinite alternate}
 @keyframes ann-fall{to{top:104%}}
 @keyframes ann-sway{from{transform:translateX(-10px) rotate(0deg)}to{transform:translateX(10px) rotate(60deg)}}
@@ -566,10 +566,10 @@ html{-webkit-text-size-adjust:100%}[hidden]{display:none !important}
   var card = el('div', 'ann-card'), inner = el('div', 'ann-inner'), body = el('div', 'ann-body');
   if ((c.theme || 'christmas') === 'christmas' && c.snow !== false) {
     var snow = el('div', 'ann-snow'); snow.setAttribute('aria-hidden', 'true');
-    var FLAKE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>';
-    var tones = ['rgba(143,33,36,.14)', 'rgba(51,79,31,.14)', 'rgba(43,90,104,.12)', 'rgba(143,33,36,.10)'];
+    var FLAKE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>';
+    var tones = ['#FFFFFF'];
     for (var i = 0; i < 14; i++) {
-      var f = el('span', 'ann-flake'), size = 8 + Math.random() * 10, dur = 14 + Math.random() * 12;
+      var f = el('span', 'ann-flake'), size = 11 + Math.random() * 11, dur = 14 + Math.random() * 12;
       f.innerHTML = FLAKE;
       f.style.left = (Math.random() * 96) + '%';
       f.style.width = f.style.height = size.toFixed(1) + 'px';

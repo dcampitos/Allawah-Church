@@ -199,25 +199,25 @@ body.menu-open{overflow:hidden}
 <!-- TILE GRID -->
 <section id="ministries" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:2px; background:#000000">
   
-    <a class="tile cz p-kids" id="m-kids" href="#new" style="text-decoration:none; min-height:clamp(360px,42vw,560px); padding:clamp(24px,3vw,44px); display:flex; flex-direction:column; justify-content:flex-end; gap:8px">
+    <a class="tile cz p-kids" id="m-kids" data-pick="Kids" href="#connect" style="text-decoration:none; min-height:clamp(360px,42vw,560px); padding:clamp(24px,3vw,44px); display:flex; flex-direction:column; justify-content:flex-end; gap:8px">
       <span style="font-size:14px; font-weight:600; color:#D6D6D6">Sundays &amp; Mondays</span>
       <span style="font-weight:900; font-size:clamp(40px,5vw,76px); line-height:0.9; letter-spacing:-0.05em; text-transform:uppercase">Kids</span>
       <span style="font-size:16px; color:#E6E6E6; max-width:26em">Kids Church every Sunday, plus Mainly Music for 0–5s on Mondays in term ($5 per family).</span>
     </a>
   
-    <a class="tile cz p-youth" id="m-youth" href="https://www.youtube.com/AllawahYouth" style="text-decoration:none; min-height:clamp(360px,42vw,560px); padding:clamp(24px,3vw,44px); display:flex; flex-direction:column; justify-content:flex-end; gap:8px">
+    <a class="tile cz p-youth" id="m-youth" data-pick="Youth" href="#connect" style="text-decoration:none; min-height:clamp(360px,42vw,560px); padding:clamp(24px,3vw,44px); display:flex; flex-direction:column; justify-content:flex-end; gap:8px">
       <span style="font-size:14px; font-weight:600; color:#D6D6D6">Allawah Youth</span>
       <span style="font-weight:900; font-size:clamp(40px,5vw,76px); line-height:0.9; letter-spacing:-0.05em; text-transform:uppercase">Youth</span>
       <span style="font-size:16px; color:#E6E6E6; max-width:26em">A place for young people to belong, ask big questions and grow in faith.</span>
     </a>
   
-    <a class="tile cz p-study" id="m-groups" href="#connect" style="text-decoration:none; min-height:clamp(360px,42vw,560px); padding:clamp(24px,3vw,44px); display:flex; flex-direction:column; justify-content:flex-end; gap:8px">
+    <a class="tile cz p-study" id="m-groups" data-pick="Growth Groups" href="#connect" style="text-decoration:none; min-height:clamp(360px,42vw,560px); padding:clamp(24px,3vw,44px); display:flex; flex-direction:column; justify-content:flex-end; gap:8px">
       <span style="font-size:14px; font-weight:600; color:#D6D6D6">Mortdale · Riverwood · Padstow · Oatley</span>
       <span style="font-weight:900; font-size:clamp(40px,5vw,76px); line-height:0.9; letter-spacing:-0.05em; text-transform:uppercase">Growth Groups</span>
       <span style="font-size:16px; color:#E6E6E6; max-width:26em">Home Bible studies to get to know your church family.</span>
     </a>
   
-    <a class="tile cz p-care" id="m-care" href="#connect" style="text-decoration:none; min-height:clamp(360px,42vw,560px); padding:clamp(24px,3vw,44px); display:flex; flex-direction:column; justify-content:flex-end; gap:8px">
+    <a class="tile cz p-care" id="m-care" data-pick="Care &amp; Explore" href="#connect" style="text-decoration:none; min-height:clamp(360px,42vw,560px); padding:clamp(24px,3vw,44px); display:flex; flex-direction:column; justify-content:flex-end; gap:8px">
       <span style="font-size:14px; font-weight:600; color:#D6D6D6">Care &amp; exploring faith</span>
       <span style="font-weight:900; font-size:clamp(40px,5vw,76px); line-height:0.9; letter-spacing:-0.05em; text-transform:uppercase">Care &amp; Explore</span>
       <span style="font-size:16px; color:#E6E6E6; max-width:26em">Allawah Care supports our community. Christianity Explored asks: who is Jesus, and why does it matter?</span>
@@ -255,7 +255,7 @@ body.menu-open{overflow:hidden}
   <div style="max-width:1400px; width:100%; margin:0 auto">
     <h2 style="margin:0; font-weight:900; font-size:clamp(48px,8vw,128px); line-height:0.88; letter-spacing:-0.055em; text-transform:uppercase; max-width:8em">New life in Jesus</h2>
     <p style="margin:18px 0 0; color:#D6D6D6; max-width:28em">Baptism is a public way of saying you've put your trust in Jesus — one of our favourite days as a church family.</p>
-    <a class="btn" href="#connect" id="askBaptism" style="display:inline-flex; margin-top:22px; text-decoration:none; border:1.5px solid #FFFFFF; font-weight:700; padding:14px 26px; border-radius:999px; min-height:50px; align-items:center">Ask about baptism</a>
+    <a class="btn" href="#connect" data-pick="Baptism" style="display:inline-flex; margin-top:22px; text-decoration:none; border:1.5px solid #FFFFFF; font-weight:700; padding:14px 26px; border-radius:999px; min-height:50px; align-items:center">Ask about baptism</a>
   </div>
 </section>
 
@@ -414,6 +414,8 @@ body.menu-open{overflow:hidden}
           
             <button type="button" class="chip" data-interest="Growth Groups" aria-pressed="false" style="min-height:44px; padding:8px 18px; border-radius:999px; border:1.5px solid #FFFFFF; font:inherit; font-size:15px; font-weight:600; cursor:pointer">Growth Groups</button>
           
+            <button type="button" class="chip" data-interest="Care &amp; Explore" aria-pressed="false" style="min-height:44px; padding:8px 18px; border-radius:999px; border:1.5px solid #FFFFFF; font:inherit; font-size:15px; font-weight:600; cursor:pointer">Care &amp; Explore</button>
+          
             <button type="button" class="chip" data-interest="Baptism" aria-pressed="false" style="min-height:44px; padding:8px 18px; border-radius:999px; border:1.5px solid #FFFFFF; font:inherit; font-size:15px; font-weight:600; cursor:pointer">Baptism</button>
           
             <button type="button" class="chip" data-interest="Prayer" aria-pressed="false" style="min-height:44px; padding:8px 18px; border-radius:999px; border:1.5px solid #FFFFFF; font:inherit; font-size:15px; font-weight:600; cursor:pointer">Prayer</button>
@@ -503,8 +505,12 @@ body.menu-open{overflow:hidden}
   document.querySelectorAll('.chip').forEach(function (c) {
     c.addEventListener('click', function () { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
   });
-  var ask = document.getElementById('askBaptism');
-  if (ask) ask.addEventListener('click', function () { var c = document.querySelector('.chip[data-interest="Baptism"]'); if (c) c.setAttribute('aria-pressed', 'true'); });
+  // Links that lead to the form pre-select the matching interest (others cleared; more can be added after)
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest('[data-pick]'); if (!l) return;
+    var want = l.getAttribute('data-pick');
+    document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-interest') === want ? 'true' : 'false'); });
+  });
 
   // Copy bank details
   document.querySelectorAll('.copy').forEach(function (b) {

@@ -2,13 +2,28 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Core Values — Allawah Community Church</title>
-<meta name="description" content="The seven core values that shape Allawah Community Church.">
-<meta property="og:title" content="Core Values — Allawah Community Church">
-<meta property="og:description" content="The seven core values that shape Allawah Community Church.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Core Values | Allawah Community Church</title>
+<meta name="description" content="The seven core values that shape Allawah Community Church in St George, Sydney: Bible-based, Christ-centred, mission-minded, generous and more.">
+<link rel="canonical" href="https://www.allawahchurch.com/core-values">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Allawah Community Church">
+<meta property="og:locale" content="en_AU">
+<meta property="og:url" content="https://www.allawahchurch.com/core-values">
+<meta property="og:title" content="Our Core Values | Allawah Community Church">
+<meta property="og:description" content="The seven core values that shape Allawah Community Church in St George, Sydney: Bible-based, Christ-centred, mission-minded, generous and more.">
+<meta property="og:image" content="https://www.allawahchurch.com/images/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Allawah Community Church family together">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="form-endpoint" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#000000;color:#FFFFFF;font:17px/1.6 'Inter',system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
 a{color:#FFFFFF}a:hover{color:#BDBDBD}[hidden]{display:none !important}
@@ -80,7 +95,7 @@ html{scroll-padding-top:84px}
 body.menu-open{overflow:hidden}
 @media (max-width:600px){.sh{height:64px}.mn,.mn-scrim{top:64px}.mn-scrim{inset:64px 0 0 0}.sh-logo{font-size:31px}.fbar{top:64px !important}.sh-logo span{display:none}.sh-label{font-size:15px}}
 @media (prefers-reduced-motion: reduce){.mn,.mn-scrim,.sh,.sh-burger i{transition:none}}
-</style>
+.form-thanks{border:1.5px solid currentColor;border-radius:8px;padding:20px 22px;font-size:17px;line-height:1.5;max-width:36em}.form-thanks a{color:inherit;text-decoration:underline}.form-thanks:focus{outline:none}.privacy{margin:14px 0 0;font-size:13px;opacity:.72;max-width:36em}@media (max-width:900px){footer a{display:inline-flex;align-items:center;min-height:44px}}.sv-cta{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:60;background:#FFFFFF;color:#000000;font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:800;font-size:16px;letter-spacing:-0.01em;text-decoration:none;padding:15px 30px;border-radius:999px;min-height:52px;display:none;align-items:center;gap:8px;box-shadow:0 8px 28px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.12);transition:transform .35s ease;white-space:nowrap}.sv-cta.show{transform:translate(-50%,0)}@media (max-width:900px){.sv-cta{display:inline-flex}}@media (prefers-reduced-motion: reduce){.sv-cta{transition:none}}</style>
 </head>
 <body>
 <!-- SITE HEADER + MENU -->
@@ -172,8 +187,51 @@ body.menu-open{overflow:hidden}
     e.preventDefault();
     var to = f.getAttribute('data-to') || 'info@allawahchurch.com';
     var body = 'Name: ' + f.name.value + '\nEmail: ' + f.email.value + '\n\n' + f.message.value;
-    location.href = 'mailto:' + to + '?subject=' + encodeURIComponent((f.getAttribute('data-subject') || 'Website enquiry') + ': ' + f.name.value) + '&body=' + encodeURIComponent(body);
+    allawahSend(f, { to: to, subject: (f.getAttribute('data-subject') || 'General enquiry') + ': ' + f.name.value, name: f.name.value, email: f.email.value, body: body });
   });
+})();
+</script>
+<script>
+window.allawahSend = function (form, o) {
+  var ep = (document.querySelector('meta[name="form-endpoint"]') || {}).content || '';
+  var first = (o.name || '').split(' ')[0] || 'there';
+  function thanks(html) {
+    var box = document.createElement('div');
+    box.className = 'form-thanks'; box.setAttribute('role', 'status'); box.setAttribute('tabindex', '-1');
+    box.innerHTML = html; form.parentNode.insertBefore(box, form); form.hidden = true; box.focus();
+  }
+  function viaEmail() {
+    location.href = 'mailto:' + o.to + '?subject=' + encodeURIComponent(o.subject) + '&body=' + encodeURIComponent(o.body);
+    thanks('<strong>Almost done, ' + first + '.</strong> Your email app should open with your message ready. Just press send. No email app? Write to <a href="mailto:' + o.to + '">' + o.to + '</a>.');
+  }
+  if (!ep) return viaEmail();
+  var btn = form.querySelector('[type="submit"]'); if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+  var fd = new FormData();
+  fd.append('name', o.name); fd.append('email', o.email); fd.append('_replyto', o.email);
+  fd.append('_subject', o.subject); fd.append('message', o.body);
+  fetch(ep, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } }).then(function (r) {
+    if (!r.ok) throw r;
+    thanks('<strong>Thanks, ' + first + '!</strong> We’ve got your message and someone from the team will be in touch within a couple of days.');
+  }).catch(function () { if (btn) { btn.disabled = false; btn.textContent = 'Send'; } viaEmail(); });
+};
+</script><a class="sv-cta" id="svCta" href="visit.html" aria-label="Plan a visit">Plan a visit →</a><script>
+(function () {
+  var c = document.getElementById('svCta'); if (!c) return;
+  var hide = document.querySelectorAll('#connect, footer, .cf');
+  var seen = {};
+  function upd() {
+    var past = window.scrollY > window.innerHeight * 0.8;
+    var block = Object.keys(seen).some(function (k) { return seen[k]; });
+    var menu = document.body.classList.contains('menu-open') || (document.getElementById('menuBtn') || {}).getAttribute && document.getElementById('menuBtn').getAttribute('aria-expanded') === 'true';
+    c.classList.toggle('show', past && !block && !menu);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.id || e.target.className] = e.isIntersecting; }); upd(); });
+    hide.forEach(function (el) { io.observe(el); });
+  }
+  window.addEventListener('scroll', upd, { passive: true });
+  document.addEventListener('click', function () { setTimeout(upd, 50); });
+  upd();
 })();
 </script>
 </body>

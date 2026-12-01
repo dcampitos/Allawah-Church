@@ -33,12 +33,12 @@
 body{margin:0;background:#000000}*{box-sizing:border-box}a{color:#FFFFFF}a:hover{color:#BDBDBD}
 .hero{background:radial-gradient(50% 60% at 50% 35%,rgba(255,255,255,.18),transparent 70%),radial-gradient(40% 40% at 20% 80%,rgba(255,255,255,.07),transparent 70%),linear-gradient(180deg,#1A1A1A,#000000)}
 .g1{background:radial-gradient(60% 55% at 60% 30%,#9A9A9A,transparent 70%),linear-gradient(170deg,#4A4A4A,#0E0E0E)}.g2{background:radial-gradient(60% 55% at 35% 30%,#B8B8B8,transparent 70%),linear-gradient(170deg,#5C5C5C,#111111)}.g3{background:radial-gradient(60% 55% at 50% 25%,#8A8A8A,transparent 70%),linear-gradient(170deg,#3A3A3A,#080808)}.g4{background:radial-gradient(60% 55% at 45% 35%,#A8A8A8,transparent 70%),linear-gradient(170deg,#525252,#0B0B0B)}
-.p-hero{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.38) 45%,rgba(0,0,0,.5)),url(images/hero-mobile.jpg) 50% 100%/cover no-repeat,#10081E;filter:grayscale(1)}@media (min-width:761px){.p-hero{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.38) 45%,rgba(0,0,0,.5)),url(images/hero.jpg) 50% calc(560px - 74vw)/100% auto no-repeat,#0B0614}}
+.p-hero{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.38) 45%,rgba(0,0,0,.5)),url(images/hero-mobile.jpg) 50% 100%/cover no-repeat,#10081E}@media (min-width:761px){.p-hero{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.38) 45%,rgba(0,0,0,.5)),url(images/hero.jpg) 50% calc(560px - 74vw)/100% auto no-repeat,#0B0614}}
 .p-youth{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/youth.jpg) center/cover no-repeat}.p-care{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/care.jpg) center/cover no-repeat}.p-sunday{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/sunday-service.jpg) center/cover no-repeat}
 .p-kids{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/kids.jpg) center/cover no-repeat}.p-study{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/bible-study.jpg) center/cover no-repeat}.p-bbq{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82)),url(images/church-lunch.jpg) center/cover no-repeat}.p-roy{background:url(images/pastor-roy.jpg) center/contain no-repeat,#000000;filter:grayscale(1)}.p-china{background:#000000 url(images/pastor-china.jpg) center/contain no-repeat;filter:grayscale(1)}.p-italo{background:url(images/pastor-italo.jpg) center top/cover no-repeat;filter:grayscale(1)}.p-reyes{background:url(images/pastor-reyes.jpg) center/contain no-repeat,linear-gradient(180deg,#717372,#5E5E5C);filter:grayscale(1)}.p-community{background:url(images/church-family.jpg) center/cover no-repeat;filter:grayscale(1)}.p-baptism{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.25)),url(images/baptism.jpg) center/cover no-repeat;filter:grayscale(1)}
 .p-sound{background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.7)),url(images/sound-desk.jpg) center/cover no-repeat;filter:grayscale(1)}
 .tile{filter:grayscale(1);transition:filter .3s}.tile:hover{filter:grayscale(1) brightness(1.15)}
-.cz{transition:filter 1.4s ease}.cz.color{filter:none !important}.tile.cz.color:hover{filter:brightness(1.1) !important}
+.cz{transition:filter .8s ease}.cz.color{filter:none !important}.tile.cz.color:hover{filter:brightness(1.1) !important}
 .btn{transition:opacity .2s}.btn:hover{opacity:.85}
 html{scroll-padding-top:72px;scroll-behavior:smooth}.snav{overflow-x:auto;scrollbar-width:none}.snav::-webkit-scrollbar{display:none}.snav a{flex:none}
 .mb{display:none}
@@ -166,7 +166,7 @@ body.menu-open{overflow:hidden}
 </nav>
 
 <!-- HERO -->
-<section id="top" class="p-hero cz" style="min-height:820px; display:flex; flex-direction:column; position:relative">
+<section id="top" class="p-hero" style="min-height:820px; display:flex; flex-direction:column; position:relative">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-in" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:112px 24px 120px">
     <p style="margin:0; font-size:15px; font-weight:600; color:#BDBDBD">Allawah Community Church · St George, Sydney</p>
@@ -581,7 +581,7 @@ body.menu-open{overflow:hidden}
   });
 })();
 </script>
-<script src="announcement.js?v=202612011401"></script>
+<script src="announcement.js?v=202612011410"></script>
 <script>
 (function () {
   var c = window.ALLAWAH_BANNER, box = document.getElementById('announcement');

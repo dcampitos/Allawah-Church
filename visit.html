@@ -25,7 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<style>
+<style>.gal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}.gal-head h2{margin:0}.gal-arrows{display:flex;gap:10px}.gal-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s}.gal-btn:hover{background:#FFFFFF;color:#000000}.gal-btn:disabled{opacity:.3;cursor:default;background:transparent;color:inherit}.gal-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:12px;outline:none}.gal-track::-webkit-scrollbar{display:none}.gal-slide{flex:0 0 100%;margin:0;scroll-snap-align:start;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#111}.gal-slide img{width:100%;height:100%;object-fit:cover;display:block}@media (min-width:900px){.gal-slide{flex-basis:calc(50% - 8px)}}.gal-dots{display:flex;justify-content:center;gap:4px;margin-top:14px}.gal-dot{width:28px;height:28px;border:0;background:transparent;color:inherit;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.gal-dot::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35;transition:opacity .2s,transform .2s}.gal-dot.on::before{opacity:1;transform:scale(1.25)}@media (max-width:600px){.gal-arrows{display:none}}
+
 *{box-sizing:border-box}body{margin:0;background:#000000;color:#FFFFFF;font:17px/1.6 'Inter',system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
 a{color:#FFFFFF}a:hover{color:#BDBDBD}[hidden]{display:none !important}
 .wrap{max-width:1400px;margin:0 auto}
@@ -174,6 +175,25 @@ body.menu-open{overflow:hidden}
 })();
 </script>
 <script>
+document.querySelectorAll('.gal').forEach(function (g) {
+  var t = g.querySelector('.gal-track'), s = [].slice.call(t.children), d = [].slice.call(g.querySelectorAll('.gal-dot'));
+  var prev = g.querySelector('.gal-prev'), next = g.querySelector('.gal-next');
+  function step() { return s.length > 1 ? s[1].offsetLeft - s[0].offsetLeft : t.clientWidth; }
+  function idx() { return Math.round(t.scrollLeft / step()); }
+  function upd() {
+    var i = idx(), max = t.scrollWidth - t.clientWidth - 4;
+    d.forEach(function (x, j) { x.classList.toggle('on', j === i); x.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+    if (prev) prev.disabled = t.scrollLeft < 4; if (next) next.disabled = t.scrollLeft > max;
+  }
+  function go(i) { t.scrollTo({ left: Math.max(0, Math.min(s.length - 1, i)) * step(), behavior: 'smooth' }); }
+  if (prev) prev.addEventListener('click', function () { go(idx() - 1); });
+  if (next) next.addEventListener('click', function () { go(idx() + 1); });
+  d.forEach(function (x, j) { x.addEventListener('click', function () { go(j); }); });
+  t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
+  t.addEventListener('scroll', function () { window.requestAnimationFrame(upd); }, { passive: true });
+  window.addEventListener('resize', upd); upd();
+});
+
 (function () {
   if ('IntersectionObserver' in window) {
     var t = []; for (var k = 0; k <= 20; k++) t.push(k / 20);

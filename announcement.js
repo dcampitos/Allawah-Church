@@ -47,7 +47,7 @@ window.ALLAWAH_BANNER = {
 
   // Buttons (leave the text "" to hide a button)
   button:  "Get directions",
-  link:    "https://maps.app.goo.gl/LpYCoosURdkN7BuAA?g_st=ac",
+  link:    "https://www.google.com/maps/dir/?api=1&destination=Allawah+Community+Church%2C+67+Woids+Ave%2C+Allawah+NSW+2218&travelmode=driving",
   button2: "Plan your visit",
   link2:   "index.html#new"
 };

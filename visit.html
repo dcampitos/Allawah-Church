@@ -70,7 +70,7 @@ input:focus,textarea:focus,a:focus-visible,button:focus-visible{outline:2px soli
 html{scroll-padding-top:84px}
 .sh{position:fixed;top:0;left:0;right:0;z-index:60;height:72px;padding:0 max(20px,calc((100% - 1400px)/2 + 32px));display:flex;align-items:center;justify-content:space-between;gap:16px;color:#FFFFFF;transition:background .3s,box-shadow .3s}
 .sh{--s:0}.sh.solid,.sh.open{background:#000000;box-shadow:0 1px 0 #262626,0 calc(var(--s) * 18px) calc(var(--s) * 36px) rgba(0,0,0,calc(var(--s) * .55)),0 calc(var(--s) * 4px) calc(var(--s) * 10px) rgba(0,0,0,calc(var(--s) * .35))}
-.sh-logo{color:#FFFFFF;text-decoration:none;font-weight:900;font-size:36px;letter-spacing:-.045em;line-height:1;display:flex;align-items:baseline;gap:10px}
+.sh-logo{color:#FFFFFF;text-decoration:none;line-height:0;display:flex;align-items:center}.sh-logo img{height:56px;width:auto;display:block}
 .sh-logo span{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#BDBDBD}
 .sh-menu{display:flex;align-items:center;gap:12px;background:none;border:0;color:#FFFFFF;font:inherit;font-weight:800;font-size:16px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;min-height:48px;padding:0 4px}
 .sh-burger{position:relative;width:28px;height:16px;display:block}
@@ -95,14 +95,14 @@ html{scroll-padding-top:84px}
 .mn-sec:hover{color:#FFFFFF}
 .mn-foot{flex:none;padding:16px clamp(24px,4vw,40px);background:#141414;color:#BDBDBD;font-size:14px;font-weight:600}
 body.menu-open{overflow:hidden}
-@media (max-width:600px){.sh{height:64px}.mn,.mn-scrim{top:64px}.mn-scrim{inset:64px 0 0 0}.sh-logo{font-size:31px}.fbar{top:64px !important}.sh-logo span{display:none}.sh-label{font-size:15px}}
+@media (max-width:600px){.sh{height:64px}.mn,.mn-scrim{top:64px}.mn-scrim{inset:64px 0 0 0}.sh-logo img{height:48px}.fbar{top:64px !important}.sh-logo span{display:none}.sh-label{font-size:15px}}
 @media (prefers-reduced-motion: reduce){.mn,.mn-scrim,.sh,.sh-burger i{transition:none}}
 .cz,.cz.color,.photo,.person img,.tile{filter:none !important;transition:none !important}.form-thanks{border:1.5px solid currentColor;border-radius:8px;padding:20px 22px;font-size:17px;line-height:1.5;max-width:36em}.form-thanks a{color:inherit;text-decoration:underline}.form-thanks:focus{outline:none}.privacy{margin:14px 0 0;font-size:13px;opacity:.72;max-width:36em}@media (max-width:900px){footer a{display:inline-flex;align-items:center;min-height:44px}}.sv-cta{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:60;background:#FFFFFF;color:#000000;font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:800;font-size:16px;letter-spacing:-0.01em;text-decoration:none;padding:15px 30px;border-radius:999px;min-height:52px;display:none;align-items:center;gap:8px;box-shadow:0 8px 28px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.12);transition:transform .35s ease;white-space:nowrap}.sv-cta.show{transform:translate(-50%,0)}.sv-cta{padding:7px 7px 7px 26px;gap:14px}.sv-cta-ico{width:40px;height:40px;border-radius:50%;background:#000000;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;flex:none}@media (max-width:900px){.sv-cta{display:inline-flex}}@media (prefers-reduced-motion: reduce){.sv-cta{transition:none}}.addr{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:currentColor;opacity:1}.addr:hover{text-decoration-thickness:2px}</style>
 </head>
 <body>
 <!-- SITE HEADER + MENU -->
 <header class="sh solid" id="siteHeader">
-  <a class="sh-logo" href="index.html">allawah<span>Community Church</span></a>
+  <a class="sh-logo" href="index.html" aria-label="Allawah Church home"><img src="images/logo-white.png" alt="Allawah Church" width="600" height="383"></a>
   <button type="button" class="sh-menu" id="menuBtn" aria-expanded="false" aria-controls="siteMenu"><span class="sh-label">Menu</span><span class="sh-burger" aria-hidden="true"><i></i><i></i></span></button>
 </header>
 <div class="mn-scrim" id="menuScrim" hidden></div>
@@ -121,7 +121,7 @@ body.menu-open{overflow:hidden}
 </main>
 <footer style="padding:72px 32px 32px">
   <div style="max-width:1400px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:32px">
-    <div style="font-weight:900; font-size:36px; letter-spacing:-0.04em"><a href="index.html" style="text-decoration:none">allawah</a></div>
+    <div><a href="index.html" aria-label="Allawah Church home" style="display:inline-block; line-height:0"><img src="images/logo-white.png" alt="Allawah Church" width="600" height="383" style="height:88px; width:auto"></a></div>
     <div style="font-size:15px; color:#A8A8A8">Sundays 10:30am<br>St George Christian School<br><a class="addr" href="https://www.google.com/maps/dir/?api=1&amp;destination=Allawah+Community+Church%2C+67+Woids+Ave%2C+Allawah+NSW+2218" target="_blank" rel="noopener" aria-label="Get directions to 67 Woids Avenue, Allawah NSW 2218">67 Woids Avenue, Allawah NSW 2218</a><br><a href="mailto:info@allawahchurch.com?subject=General%20enquiry" style="color:#A8A8A8"><a href="mailto:info@allawahchurch.com?subject=General%20enquiry" style="color:inherit; text-decoration:underline; text-underline-offset:3px">info@allawahchurch.com</a></a></div>
     <div style="display:flex; flex-direction:column; gap:6px; font-size:15px; font-weight:600">
       <a href="https://instagram.com/allawahchurch">Instagram</a>

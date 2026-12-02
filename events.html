@@ -331,9 +331,9 @@ body.menu-open{overflow:hidden}
   if ('IntersectionObserver' in window) {
     var cthr = []; for (var k = 0; k <= 20; k++) cthr.push(k / 20);
     var cio = new IntersectionObserver(function (es) { es.forEach(function (e) {
-      // colour once 90% of the photo is on screen (or, for photos taller than the screen, once it fills most of it)
-      var rb = e.rootBounds, fills = rb && rb.height > 0 && e.intersectionRect.height >= rb.height * 0.85;
-      e.target.classList.toggle('color', e.intersectionRatio >= 0.9 || !!fills);
+      // colour once half the photo is on screen (or, for big photos, once it fills half the screen)
+      var rb = e.rootBounds, fills = rb && rb.height > 0 && e.intersectionRect.height >= rb.height * 0.5;
+      e.target.classList.toggle('color', e.intersectionRatio >= 0.5 || !!fills);
     }); }, { threshold: cthr });
     document.querySelectorAll('.cz').forEach(function (el) { cio.observe(el); });
   } else { document.querySelectorAll('.cz').forEach(function (el) { el.classList.add('color'); }); }
@@ -359,7 +359,7 @@ body.menu-open{overflow:hidden}
   apply('all');
 })();
 </script>
-<script src="announcement.js?v=202612021259"></script>
+<script src="announcement.js?v=202612021309"></script>
 <script>
 (function () {
   var c = window.ALLAWAH_BANNER, box = document.getElementById('announcement');
